@@ -1,0 +1,9 @@
+[build]
+  command = "npm install && npx expo export --platform web"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# 응답에 저장 금지 헤더는 함수에서 설정합니다 (places.js)
