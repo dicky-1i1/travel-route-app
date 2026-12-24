@@ -52,7 +52,15 @@ exports.handler = async (event) => {
     `https://dapi.kakao.com/v2/local/search/${endpoint}.json?${params.toString()}`,
     { headers: { Authorization: `KakaoAK ${key}` } }
   );
-  if (!r.ok) return json(r.status === 429 ? 429 : 502, { error: 'upstream_error' });
+  if (!r.ok) {
+    // 카카오가 거절한 이유를 그대로 보여 줍니다 (키 값은 응답에 포함되지 않음)
+    const detail = await r.text();
+    return json(r.status === 429 ? 429 : 502, {
+      error: 'upstream_error',
+      upstream_status: r.status,
+      detail: detail.slice(0, 300),
+    });
+  }
 
   const data = await r.json();
   // 필요한 필드만 전달
