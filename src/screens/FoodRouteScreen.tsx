@@ -219,7 +219,7 @@ export default function FoodRouteScreen() {
               <Chip text="웨이팅 길어요" onPress={() => onLongWait(p)} />
               <Chip text="근처 카페" onPress={() => onCafe(p)} />
               <Chip text="담기" onPress={() => addToRoute(p)} />
-              <Chip text="카카오맵" onPress={() => Linking.openURL(p.placeUrl)} />
+              <Chip text="영업시간 확인" onPress={() => Linking.openURL(p.placeUrl)} />
             </View>
           </View>
         ))}
