@@ -1,6 +1,6 @@
 import { API_BASE } from '../config';
 
-export type Category = 'FD6' | 'CE7'; // FD6 음식점, CE7 카페
+export type Category = 'FD6' | 'CE7' | 'AT4' | 'CT1' | 'PK6'; // 음식점, 카페, 관광명소, 문화시설, 주차장
 
 export type Place = {
   id: string;

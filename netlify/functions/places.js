@@ -3,7 +3,7 @@
 // - 응답은 저장하지 않고 그대로 전달만 합니다 (Cache-Control: no-store).
 // - 허용된 카테고리(FD6 음식점, CE7 카페)와 반경 범위만 받습니다.
 
-const ALLOWED_CATEGORIES = new Set(['FD6', 'CE7']);
+const ALLOWED_CATEGORIES = new Set(['FD6', 'CE7', 'AT4', 'CT1', 'PK6']); // 음식점, 카페, 관광명소, 문화시설(전시·박물관·영화), 주차장
 
 const json = (statusCode, obj) => ({
   statusCode,
